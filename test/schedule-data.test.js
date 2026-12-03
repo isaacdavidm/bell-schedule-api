@@ -22,22 +22,20 @@ test('every period ends after it starts', () => {
     }
 });
 
-// The three tests below fail on the current data. They're marked "todo" so they
-// show up in the output without failing the run. Remove the todo once the data is fixed.
 
-test('every special schedule date is a real date', { todo: 'fix "20267-01-26" typo in scheduleData.json' }, () => {
+test('every special schedule date is a real date', () => {
     const bad = data.special_schedules.filter(s => !isValidDate(s.date)).map(s => s.date);
     assert.deepEqual(bad, []);
 });
 
-test('no special schedule falls on a weekend', { todo: 'three special schedules are on Saturdays' }, () => {
+test('no special schedule falls on a weekend', () => {
     const bad = data.special_schedules
         .filter(s => isValidDate(s.date) && ['Saturday', 'Sunday'].includes(getDayName(s.date)))
         .map(s => `${s.date} (${getDayName(s.date)}) ${s.name}`);
     assert.deepEqual(bad, []);
 });
 
-test('no date is both a holiday and a special schedule', { todo: 'Jan 28-29 2027 are both' }, () => {
+test('no date is both a holiday and a special schedule', () => {
     const bad = data.special_schedules.filter(s => getHoliday(data, s.date)).map(s => `${s.date} ${s.name}`);
     assert.deepEqual(bad, []);
 });
