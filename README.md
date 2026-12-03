@@ -17,6 +17,19 @@ npm start
 
 The server runs at `http://localhost:3000`.
 
+## Testing
+
+```bash
+npm test
+```
+
+Uses Node's built-in test runner (`node:test`), so there's nothing extra to install. Needs Node 21 or newer.
+
+- `test/time.test.js`: timezone conversion (including the midnight rollover), date maths, and date/time validation
+- `test/schedule-logic.test.js`: periods, weekends, holidays, special schedules, next school day, and holiday merging, using a small made-up calendar
+- `test/server.test.js`: starts the real Express app and checks each endpoint's responses and errors
+- `test/schedule-data.test.js`: sanity checks on `scheduleData.json`
+
 ## Endpoints
 
 | Method | Path | Description |

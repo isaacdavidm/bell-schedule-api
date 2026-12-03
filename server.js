@@ -70,6 +70,11 @@ app.get('/api/next-holiday', (req, res) => {
     return nextHoliday ? res.json(nextHoliday) : res.status(404).json({ error: 'No upcoming holiday found.' });
 });
 
-app.listen(3000, () => {
-  console.log('Server running at http://localhost:3000');
-});
+// Only start listening when run directly (npm start), so tests can import the app
+if (require.main === module) {
+    app.listen(3000, () => {
+        console.log('Server running at http://localhost:3000');
+    });
+}
+
+module.exports = app;
