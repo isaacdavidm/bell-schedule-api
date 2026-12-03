@@ -22,7 +22,6 @@ test('every period ends after it starts', () => {
     }
 });
 
-
 test('every special schedule date is a real date', () => {
     const bad = data.special_schedules.filter(s => !isValidDate(s.date)).map(s => s.date);
     assert.deepEqual(bad, []);
